@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: company-search-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/company_search}
+    username: ${DB_USERNAME:company_search}
+    password: ${DB_PASSWORD:company_search}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+server:
+  port: 8080
+
+scraper:
+  base-url: https://find-and-update.company-information.service.gov.uk
+  user-agent: "CompanySearchService/1.0 (Polixis technical task; +https://github.com/samvel-khorotyan/company-search-service)"
+  request-delay: 500ms
+  max-companies: 100
+  # How long a stored result is considered fresh. After this, a repeat
+  # search re-scrapes the company from Companies House.
+  cache-ttl: 24h
+  fetch-psc: true
+
+logging:
+  level:
+    com.samvelkhorotyan.companysearch: INFO
