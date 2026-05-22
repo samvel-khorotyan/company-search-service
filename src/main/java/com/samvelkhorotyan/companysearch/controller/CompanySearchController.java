@@ -3,6 +3,7 @@ package com.samvelkhorotyan.companysearch.controller;
 import com.samvelkhorotyan.companysearch.dto.CompanyResponse;
 import com.samvelkhorotyan.companysearch.service.CompanySearchService;
 import jakarta.validation.constraints.NotBlank;
+import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,16 +12,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@RestController
-@RequestMapping("/api/companies")
 @Validated
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api/companies")
 public class CompanySearchController {
 
     private final CompanySearchService searchService;
-
-    public CompanySearchController(CompanySearchService searchService) {
-        this.searchService = searchService;
-    }
 
     /**
      * Searches UK companies by name.

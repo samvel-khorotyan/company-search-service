@@ -5,10 +5,10 @@ import com.samvelkhorotyan.companysearch.exception.ScrapingException;
 import com.samvelkhorotyan.companysearch.model.Company;
 import com.samvelkhorotyan.companysearch.model.Officer;
 import com.samvelkhorotyan.companysearch.model.PersonWithSignificantControl;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -27,16 +27,12 @@ import java.util.Set;
  * 100-company cap per query.
  */
 @Component
+@RequiredArgsConstructor
+@Slf4j
 public class CompaniesHouseScraper {
-
-    private static final Logger log = LoggerFactory.getLogger(CompaniesHouseScraper.class);
     private static final int TIMEOUT_MS = 15_000;
 
     private final ScraperProperties properties;
-
-    public CompaniesHouseScraper(ScraperProperties properties) {
-        this.properties = properties;
-    }
 
     /**
      * Searches Companies House and returns the matching company numbers, walking

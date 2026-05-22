@@ -3,8 +3,8 @@ package com.samvelkhorotyan.companysearch.service;
 import com.samvelkhorotyan.companysearch.dto.CompanyResponse;
 import com.samvelkhorotyan.companysearch.model.Company;
 import com.samvelkhorotyan.companysearch.scraper.CompaniesHouseScraper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -19,17 +19,12 @@ import java.util.Optional;
  * so no transaction is held open while we wait on HTTP requests.
  */
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class CompanySearchService {
-
-    private static final Logger log = LoggerFactory.getLogger(CompanySearchService.class);
 
     private final CompaniesHouseScraper scraper;
     private final CompanyStore store;
-
-    public CompanySearchService(CompaniesHouseScraper scraper, CompanyStore store) {
-        this.scraper = scraper;
-        this.store = store;
-    }
 
     public List<CompanyResponse> search(String rawQuery, boolean forceRefresh) {
         String normalized = normalize(rawQuery);
